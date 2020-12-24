@@ -2,11 +2,13 @@ Let's get Started -
 
 1) Obtain Root Access to a Linux Server. Ubuntu 14.04 Works the Best
 2) Install/Compile your chosen coin daemon, create the coin configuration file, note the rpcusername, rpcport and rpcpassword for later use. If the coin is a POS coin, please add
+
 enableaccounts=1
 staking=0
 to the coin config file.
 
 3) Install the necessary modules
+
 sudo apt-get update
 sudo apt-get install git
 sudo apt-get install apache2
@@ -15,10 +17,13 @@ sudo apt-get install mysql-server
 Please make a note of the mySQL Root password you just set.
 
 4) Download the latest version of piWallet from GitHub
+
 cd ~
 sudo git clone https://github.com/johnathanmartin/piWallet/
 sudo mv piWallet/* /var/www/html/
+
 5) Setup mySQL Database
+
 I recommend copying the code located in https://github.com/johnathanmartin/piWallet/blob/master/users.sql and pasting it into the mySQL shell by using the commands below.
 
 mysql -u root -p
@@ -26,6 +31,7 @@ create database wallet;
 use wallet;
 *COPY AND PASTE THE DATA FROM THE users.sql FILE*
 exit;
+
 6) Edit the config file using an editor of your choice, I prefer VIM but will use nano for this tutorial.
 sudo nano /var/www/html/common.php
 There are quite a few lines we have to change here.
@@ -58,6 +64,7 @@ $reserve = "0";
 The reserve prevents the user from spending more than they have, the reserve should not be set to anything higher than to cover the fee of the daemon.
 
 7) Login to piWallet
+
 Visit your hostname in a web browser and login using the following credentials
 
 username = piWallet
